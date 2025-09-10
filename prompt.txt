@@ -1,0 +1,73 @@
+ok so i need your help to walk through all these files and help me pickthe
+
+    correct files to run this program in my phn
+    so i run this code below :
+    from transformers import AutoModel
+    import torch, torchaudio
+
+    # Load the model
+    model =
+    AutoModel.from_pretrained("ai4bharat/indic-conformer-600m-multilingual",
+    trust_remote_code=True)
+
+    # Load an audio file
+    wav, sr = torchaudio.load("audio.flac")
+    wav = torch.mean(wav, dim=0, keepdim=True)
+
+    target_sample_rate = 16000  # Expected sample rate
+    if sr != target_sample_rate:
+        resampler = torchaudio.transforms.Resample(orig_freq=sr,
+    new_freq=target_sample_rate)
+        wav = resampler(wav)
+
+    # Perform ASR with CTC decoding
+    transcription_ctc = model(wav, "hi", "ctc")
+    print("CTC Transcription:", transcription_ctc)
+
+    # Perform ASR with RNNT decoding
+    transcription_rnnt = model(wav, "hi", "rnnt")
+    print("RNNT Transcription:", transcription_rnnt)
+
+
+    and it gives me the transcription answer in the hindi language, now i am not
+
+    sure which all files does it look for and which files does it run, what i
+  want
+    you to do is to walk through the current workding directory and prepare me a
+
+    detailed report on what this code does, which all files does it read to do
+  the
+    ai part of audio to text for hindi specific language.
+    \
+    \
+    read @blobs\ here all the models are there dont open them jus tread their
+  names
+     and explain me first what are the different names of the models means awhat
+
+    they can be\
+    then go in @snapshots\ folder and read litrally all the pythion files and
+
+    @snapshots\255c127348e443d8c5aa4c5b043cec70df990b52\config.json and tell me
+
+    what this is \
+    also there would find a
+    @snapshots\255c127348e443d8c5aa4c5b043cec70df990b52\assets\vocab.json just
+  read
+     couple 100 of its workds and understand what that is \
+    \
+    \
+    the goal i'll tell you is to make a androuid app, where i will chrey pick
+  only
+    the models that are required to do the speech to text gfor only hindi
+    language.\
+    this btw is a repo from huggingface about which you can read from
+    @snapshots\255c127348e443d8c5aa4c5b043cec70df990b52\README.md \
+    \
+    \
+    so in you report make it very explantory about what happens when i run the
+
+    ciode above, which all files get used and help me pick those files for my
+
+    android task  so that i can put these there and execute it and all be working
+   \
+    did you understand ?>
